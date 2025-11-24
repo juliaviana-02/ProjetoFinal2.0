@@ -1,0 +1,99 @@
+<!DOCTYPE html> 
+<html lang="pt-BR"> 
+<head> <!-- Início da seção de metadados e links -->
+  <meta charset="UTF-8" /> <!-- Define a codificação de caracteres para UTF-8 -->
+  <title>Cadastro - TechStore</title> <!-- Título da página mostrado na aba do navegador -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Torna a página responsiva em dispositivos móveis -->
+  <link rel="stylesheet" href="styles.css" /> <!-- Link para o arquivo de estilos CSS externo -->
+</head> <!-- Fecha a seção head -->
+<body class="page page-cadastro"> <!-- Início do corpo da página; aplica classes para estilização -->
+  <header class="navbar"> <!-- Cabeçalho da página, normalmente usado para navegação -->
+    <div class="navbar-brand">TechStore</div> <!-- Nome/marca do site exibido no cabeçalho -->
+    <nav class="navbar-links"> <!-- Container para os links ou botões de navegação -->
+      <button class="nav-link" onclick="location.href='index.html'">Login</button> <!-- Botão que redireciona para a página de login -->
+      <button class="nav-link" onclick="location.href='cadastro.html'">Cadastro</button> <!-- Botão que redireciona para a página de cadastro (esta página) -->
+      <button class="nav-link" onclick="location.href='loja.html'">Conheça a TechStore</button> <!-- Botão que leva para a página 'loja' ou apresentação da TechStore -->
+    </nav> <!-- Fecha o elemento nav -->
+  </header> <!-- Fecha o cabeçalho -->
+
+  <div class="card"> <!-- Container estilizado (card) que agrupa o formulário e conteúdo relacionado -->
+    <h1>Cadastro</h1> <!-- Título principal do card -->
+
+    <form class="form"> <!-- Início do formulário; falta atributo action se for enviar a um servidor -->
+      <label class="field"> <!-- Rótulo para o campo de nome; melhora acessibilidade -->
+        <span>Nome completo</span> <!-- Texto descritivo do campo -->
+        <input type="text" placeholder="Seu nome" required /> <!-- Campo de entrada de texto para o nome, obrigatório -->
+      </label> <!-- Fecha o label do nome -->
+
+      <label class="field"> <!-- Rótulo para o campo de e-mail -->
+        <span>E-mail</span> <!-- Texto descritivo do campo de e-mail -->
+        <input type="email" placeholder="seuemail@exemplo.com" required /> <!-- Campo de entrada específico para e-mail; validação básica do navegador; obrigatório -->
+      </label> <!-- Fecha o label do e-mail -->
+
+      <label class="field"> <!-- Rótulo para o campo de senha -->
+        <span>Senha</span> <!-- Texto descritivo do campo de senha -->
+        <input type="password" placeholder="Crie uma senha" required /> <!-- Campo de senha que oculta a entrada; obrigatório -->
+      </label> <!-- Fecha o label da senha -->
+
+      <button type="submit" class="btn btn-primary">Criar conta</button> <!-- Botão que submete o formulário -->
+    </form> <!-- Fecha o formulário -->
+
+    <div class="links"> <!-- Área para links auxiliares, como redirecionamento para login -->
+      <button class="btn btn-text" onclick="location.href='index.html'">
+        Já tem conta? Fazer login
+      </button> <!-- Botão que leva à página de login -->
+    </div> <!-- Fecha o container de links -->
+  </div> <!-- Fecha o card -->
+
+  <footer class="footer"> <!-- Rodapé do site -->
+    <span>© 2024 TechStore • Computadores sob medida</span> <!-- Texto de copyright -->
+  </footer> <!-- Fecha o rodapé -->
+<script>
+  document.querySelector(".form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nome = document.querySelector('input[placeholder="Seu nome"]').value;
+    const email = document.querySelector('input[placeholder="seuemail@exemplo.com"]').value;
+    const senha = document.querySelector('input[placeholder="Crie uma senha"]').value;
+
+    const usuario = {
+      nome: nome,
+      email: email,
+      senha: senha
+    };
+
+    // Salva no localStorage
+    localStorage.setItem("usuarioTechStore", JSON.stringify(usuario));
+
+    alert("Cadastro realizado com sucesso!");
+    window.location.href = "index.html";
+  });
+</script>
+<script>
+  document.querySelector(".form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nome = document.querySelector('input[placeholder="Seu nome"]').value;
+    const email = document.querySelector('input[placeholder="seuemail@exemplo.com"]').value;
+    const senha = document.querySelector('input[placeholder="Crie uma senha"]').value;
+
+    const usuario = {
+      nome: nome,
+      email: email,
+      senha: senha
+    };
+
+    // Salva no localStorage
+    localStorage.setItem("usuarioTechStore", JSON.stringify(usuario));
+
+    alert("Cadastro realizado com sucesso!");
+    window.location.href = "index.html";
+  });
+</script>
+
+
+
+
+
+</body> <!-- Fecha o corpo da página -->
+</html> <!-- Fecha o documento HTML -->

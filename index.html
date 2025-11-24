@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <!-- <head> contém metadados, título e links para estilos/scripts -->
+  <head>
+    <!-- <meta charset="UTF-8" /> define a codificação de caracteres (UTF-8) -->
+    <meta charset="UTF-8" />
+    <!-- <title>Login - TechStore</title> título que aparece na aba do navegador -->
+    <title>Login - TechStore</title>
+    <!-- <meta name="viewport"...> torna a página responsiva em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- <link rel="stylesheet" href="styles.css" /> importa o arquivo CSS externo chamado styles.css -->
+    <link rel="stylesheet" href="styles.css" />
+  <!-- fecha a seção head -->
+  </head>
+
+  <!-- <body> contém todo o conteúdo visível da página; classes ajudam no CSS -->
+  <body class="page page-login">
+    <!-- <header class="navbar"> define a barra superior (navegação) -->
+    <header class="navbar">
+      <!-- <div class="navbar-brand"> mostra o nome/marca do site na navbar -->
+      <div class="navbar-brand">TechStore</div>
+      <!-- <nav class="navbar-links"> agrupa os links/botões de navegação -->
+      <nav class="navbar-links">
+        <!-- <button class="nav-link" onclick="location.href='cadastro.html'">Cadastro</button>
+             botão que redireciona para cadastro.html ao ser clicado -->
+        <button class="nav-link" onclick="location.href='cadastro.html'">Cadastro</button>
+        <!-- botão que redireciona para index.html (aqui está como 'Login') -->
+        <button class="nav-link" onclick="location.href='index.html'">Login</button>
+        <!-- botão que redireciona para loja.html (página 'Conheça a TechStore') -->
+        <button class="nav-link" onclick="location.href='loja.html'">Conheça a TechStore</button>
+      <!-- fecha o elemento nav -->
+      </nav>
+    <!-- fecha o header -->
+    </header>
+
+    <!-- <div class="card"> cartão central que contém o formulário de login -->
+    <div class="card">
+      <!-- <h1>Entrar</h1> título principal do cartão -->
+      <h1>Entrar</h1>
+
+      <!-- <form class="form"> formulário para captura de e-mail e senha -->
+      <form class="form">
+        <!-- <label class="field"> agrupa o rótulo e o input do e-mail -->
+        <label class="field">
+          <!-- <span>E-mail</span> texto que descreve o campo -->
+          <span>E-mail</span>
+          <!-- <input type="email"... /> campo de entrada do tipo email, com placeholder e atributo required -->
+          <input type="email" placeholder="seuemail@exemplo.com" required />
+        <!-- fecha o label do e-mail -->
+        </label>
+
+        <!-- label para o campo de senha -->
+        <label class="field">
+          <!-- texto que descreve o campo de senha -->
+          <span>Senha</span>
+          <!-- input do tipo password; placeholder visual e required para obrigatoriedade -->
+          <input type="password" placeholder="••••••••" required />
+        <!-- fecha o label da senha -->
+        </label>
+
+        <!-- botão de envio do formulário com classes para estilização -->
+        <button type="submit" class="btn btn-primary">Login</button>
+      <!-- fecha o formulário -->
+      </form>
+
+      <!-- <div class="links"> área com links auxiliares, como cadastro -->
+      <div class="links">
+        <!-- botão texto que leva à página de cadastro (mesma função do botão na navbar) -->
+        <button class="btn btn-text" onclick="location.href='cadastro.html'">
+          Não tem conta? Cadastre-se
+        </button>
+      <!-- fecha a div links -->
+      </div>
+    <!-- fecha o card -->
+    </div>
+
+    <!-- <footer class="footer"> rodapé com informação de copyright -->
+    <footer class="footer">
+      <!-- texto do rodapé com o ano e descrição breve -->
+      <span>© 2024 TechStore • Computadores sob medida</span>
+    <!-- fecha o footer -->
+    </footer>
+  <!-- fecha o body -->
+  </body>
+<!-- fecha o elemento html -->
+<script>
+  document.querySelector(".form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const emailDigitado = document.querySelector('input[type="email"]').value;
+    const senhaDigitada = document.querySelector('input[type="password"]').value;
+
+    const usuarioSalvo = JSON.parse(localStorage.getItem("usuarioTechStore"));
+
+    if (!usuarioSalvo) {
+      alert("Nenhum usuário cadastrado.");
+      return;
+    }
+
+    if (emailDigitado === usuarioSalvo.email && senhaDigitada === usuarioSalvo.senha) {
+      alert("Login realizado com sucesso!");
+      // Aqui você pode redirecionar para outra página
+      window.location.href = "loja.html";
+    } else {
+      alert("E-mail ou senha incorretos.");
+    }
+  });
+</script>
+
+
+
+
+</html>

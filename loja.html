@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Início da estrutura HTML com idioma definido como português do Brasil -->
+<html lang="pt-BR">
+ <head>
+  <!-- Define o conjunto de caracteres usado pelo documento -->
+  <meta charset="UTF-8" />
+
+  <!-- Título da página que aparece na aba do navegador -->
+  <title>TechStore - Ideia da Loja</title>
+
+  <!-- Garante que o site seja responsivo em celulares e tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Importa o arquivo externo de estilos da página -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<!-- Corpo da página com classes que ajudam na estilização -->
+<body class="page page-loja">
+
+  <!-- Cabeçalho principal com barra de navegação -->
+  <header class="navbar">
+
+    <!-- Logotipo / nome da marca -->
+    <div class="navbar-brand">TechStore</div>
+
+    <!-- Navegação com botões que redirecionam entre as páginas -->
+    <nav class="navbar-links">
+
+      <!-- Botão que leva para a página de login -->
+      <button class="nav-link" onclick="location.href='index.html'">Login</button>
+
+      <!-- Botão que leva para a página de cadastro -->
+      <button class="nav-link" onclick="location.href='cadastro.html'">Cadastro</button>
+
+      <!-- Botão que recarrega a página atual (loja) -->
+      <button class="nav-link" onclick="location.href='loja.html'">Conheça a TechStore</button>
+    </nav>
+  </header>
+
+  <!-- Cartão central que contém a apresentação da loja -->
+  <div class="card card-loja">
+
+    <!-- Título principal da seção -->
+    <h1>TechStore</h1>
+
+    <!-- Pequeno slogan sobre a proposta da loja -->
+    <p class="tagline">Computadores sob medida para você.</p>
+
+    <!-- Grade com três colunas apresentando os diferenciais da loja -->
+    <div class="grid">
+
+      <!-- Primeiro item: foco em desempenho -->
+      <div class="item">
+        <h2>Desempenho</h2>
+        <p>PCs gamer e profissionais montados com processadores atuais, SSDs rápidos e placas de vídeo dedicadas.</p>
+      </div>
+
+      <!-- Segundo item: personalização -->
+      <div class="item">
+        <h2>Personalização</h2>
+        <p>Monte sua máquina escolhendo peças, gabinete, iluminação e acessórios de acordo com seu perfil.</p>
+      </div>
+
+      <!-- Terceiro item: suporte -->
+      <div class="item">
+        <h2>Suporte</h2>
+        <p>Atendimento online, garantia estendida e suporte remoto para instalação e manutenção.</p>
+      </div>
+    </div>
+
+    <!-- Área com botões que levam ao login ou cadastro -->
+    <div class="links">
+
+      <!-- Botão estilizado para levar o usuário ao login -->
+      <button class="btn btn-primary" onclick="location.href='index.html'">
+        Ir para o login
+      </button>
+
+      <!-- Botão com estilo diferente que leva ao cadastro -->
+      <button class="btn btn-outline" onclick="location.href='cadastro.html'">
+        Ir para o cadastro
+      </button>
+    </div>
+  </div>
+
+  <!-- Rodapé da página -->
+  <footer class="footer">
+    <span>© 2024 TechStore • Computadores sob medida</span>
+  </footer>
+
+</body>
+</html>
